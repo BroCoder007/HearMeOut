@@ -2,9 +2,11 @@
 
 HearMeOut studies three questions about music listening. Can audio features predict genre? Do listeners with similar artist collections enjoy the same songs? Can we recommend an unheard song for a listener or a playlist?
 
+[Review 1 findings](docs/review-1.md) · [Listening charts](reports/review-1/listening.png) · [Catalogue charts](reports/review-1/catalogue.png) · [Walkthrough](notebooks/review-1.ipynb)
+
 ## Prepare the Review 1 sample
 
-Use Python 3.12 and a JDK with `JAVA_HOME` set. Run commands from the repository root. The local demo uses PySpark 4.3.0. See the [Spark installation guide](https://spark.apache.org/docs/4.3.0/api/python/getting_started/install.html) for platform requirements.
+Use Python 3.12 and JDK 21 with `JAVA_HOME` set. Run commands from the repository root. The local demo uses PySpark 4.3.0. See the [Spark installation guide](https://spark.apache.org/docs/4.3.0/api/python/getting_started/install.html) for platform requirements.
 
 On Windows PowerShell, start with
 
@@ -20,10 +22,24 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 python -m hearmeout.fetch
 python -m hearmeout.prepare
+python -m hearmeout.review --export
 ```
 
 Tests use invented records and run without any dataset downloads. The five linked sources take about 669 MB. The default sample uses 1,000 complete listening histories, 2,000 playlists and the 10,000-track MSD summary. Read the [source notes](docs/data.md) before downloading, especially for research-use conditions, checksums and the optional FMA archive.
 
-## Contributing
+## Run the demo
+
+After preparation, rerun `python -m hearmeout.review` to refresh both dashboards and `reports/generated/summary.json`. The summary includes column types, null counts and duplicate keys. Add `--export` to write the three joined tables as JSON Lines under `data/integrated/`. Windows users may see a warning about missing `winutils.exe`. The local export uses Python file streams.
+
+For a live walkthrough, install `python -m pip install ipykernel`, open [the notebook](notebooks/review-1.ipynb) in a Jupyter-compatible editor and select the project environment. The notebook uses the same functions as the command line.
+
+## Team tasks
+
+| Owner | First feature | Second feature |
+| --- | --- | --- |
+| Abhinav | [Prepare the sample](https://github.com/BroCoder007/HearMeOut/issues/2) | [Integrate and report](https://github.com/BroCoder007/HearMeOut/issues/3) |
+| Rupesh | [Audit audio features](https://github.com/BroCoder007/HearMeOut/issues/4) | [Classify genre](https://github.com/BroCoder007/HearMeOut/issues/5) |
+| Viswesh | [Find similar listeners](https://github.com/BroCoder007/HearMeOut/issues/6) | [Cluster by Jaccard distance](https://github.com/BroCoder007/HearMeOut/issues/7) |
+| Nikhil | [Continue playlists](https://github.com/BroCoder007/HearMeOut/issues/8) | [Evaluate implicit ALS](https://github.com/BroCoder007/HearMeOut/issues/9) |
 
 Pick your [assigned feature](https://github.com/BroCoder007/HearMeOut/issues) and use its branch, code example and acceptance checks. Each issue includes a prompt you can paste into your editor. See [the sample PR](https://github.com/BroCoder007/HearMeOut/issues/1) for the expected evidence. Keep data and individual listening histories out of Git.
