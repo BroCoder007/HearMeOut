@@ -35,6 +35,8 @@ For a live walkthrough, install `python -m pip install ipykernel`, open [the not
 
 ## Team tasks
 
+Start with the [contributing guide](CONTRIBUTING.md) for the project goals, feature dependencies and a worked example from branch creation to pull request.
+
 | Owner | First feature | Second feature |
 | --- | --- | --- |
 | Abhinav | [Prepare the sample](https://github.com/BroCoder007/HearMeOut/issues/2) | [Integrate and report](https://github.com/BroCoder007/HearMeOut/issues/3) |
@@ -42,4 +44,4 @@ For a live walkthrough, install `python -m pip install ipykernel`, open [the not
 | Viswesh | [Find similar listeners](https://github.com/BroCoder007/HearMeOut/issues/6) | [Cluster by Jaccard distance](https://github.com/BroCoder007/HearMeOut/issues/7) |
 | Nikhil | [Continue playlists](https://github.com/BroCoder007/HearMeOut/issues/8) | [Evaluate implicit ALS](https://github.com/BroCoder007/HearMeOut/issues/9) |
 
-Pick your [assigned feature](https://github.com/BroCoder007/HearMeOut/issues) and use its branch, code example and acceptance checks. Each issue includes a prompt you can paste into your editor. See [the sample PR](https://github.com/BroCoder007/HearMeOut/issues/1) for the expected evidence. Keep data and individual listening histories out of Git.
+Each issue includes starter code, acceptance checks and a prompt you can paste into your AI agent. See [the sample PR](https://github.com/BroCoder007/HearMeOut/issues/1) for the expected evidence.
