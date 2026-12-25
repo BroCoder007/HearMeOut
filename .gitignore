@@ -1,0 +1,19 @@
+# Source archives, listener records and generated tables stay local.
+/data/
+/reports/generated/
+/artifacts/
+/spark-warehouse/
+/metastore_db/
+/derby.log
+
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.py[cod]
+.env
+.idea/
+.vscode/
+.DS_Store
